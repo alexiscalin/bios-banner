@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BIOS Banner</title>
+    <style>
+        body {
+            width: 1584px;
+            height: 396px;
+            margin: 0;
+            background-color: #FFFFFF; 
+            box-sizing: border-box;
+            display: flex;
+        }
+        
+        .bios-screen {
+            flex: 1;
+            background-color: #010066;
+            color: #AAAAAA;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 20px;
+            border: 6px solid #AAAAAA;
+            border-top: none; 
+            border-radius: 0 0 25px 25px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .header-bar {
+            background-color: #AAAAAA;
+            color: #010066;
+            text-align: center;
+            font-weight: bold;
+            padding: 6px;
+            font-size: 22px;
+        }
+        
+        .menu { padding: 8px 20px; border-bottom: 2px solid #AAAAAA; }
+        .menu span { margin-right: 30px; }
+        .menu .active { background-color: #AAAAAA; color: black; padding: 2px 8px; }
+        
+        .content { 
+            display: flex; 
+            flex: 1; 
+            padding: 15px 20px; 
+            gap: 25px; 
+        }
+
+        /* THE FIX: Adjusted the invisible barrier.
+           The circle is now larger and centered lower-left to create a smooth, 
+           sweeping wrap that mimics the LinkedIn avatar overlay perfectly. 
+        */
+        .profile-curve {
+            float: left;
+            height: 280px; 
+            width: 340px;  
+            shape-outside: elipse(280px 340px at 10% 20%);
+            
+            /* Uncomment these to see the invisible barrier for debugging */
+            background-color: rgba(255, 255, 255, 0.1);
+            clip-path: elipse(280px 340px at 10% 20%);
+        }
+        
+        .column { flex: 1; border-right: 2px solid #AAAAAA; padding-right: 20px; }
+        .column-1 { flex: 1.3; border-right: 2px solid #AAAAAA; padding-right: 20px; }
+        .column:last-child { border-right: none; }
+        
+        .white { color: #FFFFFF; font-weight: bold; }
+        .nowrap { white-space: nowrap; }
+        
+        .footer { 
+            padding: 8px 30px 12px 30px; /* Top: 8px, Right: 30px, Bottom: 12px, Left: 30px */
+            font-size: 17px; 
+            text-align: center;
+            border-top: 2px solid #AAAAAA;
+        }
+    </style>
+</head>
+<body>
+    <div class="bios-screen">
+        <div class="header-bar">BIOS SETUP UTILITY | DEVOPS ENGINEER</div>
+        
+        <div class="menu">
+            <span class="active">Main</span><span>Advanced</span><span>Security</span><span>Power</span><span>Boot</span><span>Exit</span>
+        </div>
+
+        <div class="content">
+            <div class="column">
+                <!-- <div class="profile-curve"></div> -->
+                
+                <div class="white">System Overview</div><br>
+                System Time: <span class="white nowrap">{{SYS_TIME}}</span><br>
+                System Date: <span class="white nowrap">{{SYS_DATE}}</span><br>
+            </div>
+            <div class="column">
+                <div class="white">DevOps Engineering Stack</div><br>
+                Orchestration: <span class="white nowrap">[KUBERNETES v1.36]</span><br>
+                Container Runtime: <span class="white nowrap">[DOCKER v29.6.1]</span><br>
+                Infra as Code: <span class="white nowrap">[ANSIBLE v2.21.1]</span><br>
+                CI/CD Engine: <span class="white nowrap">[JENKINS v2.571]</span><br>
+                Scripting: <span class="white nowrap">[PYTHON v3.14.6]</span><br>
+                <!-- Security Scanner: <span class="white nowrap">[SONARQUBE PASS]</span> -->
+            </div>
+            <div class="column">
+                <div class="white">Administrator Informations</div><br>
+                User Name: <span class="white">Alexis Calin</span><br>
+                System Role: <span class="white">DevOps Engineer</span><br>
+                Favourite OS: <span class="white">GNU/Linux</span><br>
+                <!-- Current Project: DevOps Sys.<br> -->
+                <br><br><br><br>
+                <!-- <span class="white">[F1]</span> Help<br>
+                <span class="white">[F10]</span> Save and Exit -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="white">[&lt;--&gt;]</span> Select Menu &nbsp;&nbsp;&nbsp; <span class="white">[Enter]</span> Select &nbsp;&nbsp;&nbsp; <span class="white">[F1]</span> Help &nbsp;&nbsp;&nbsp; <span class="white">[F10]</span> Save and Exit
+        </div>
+    </div>
+</body>
+</html>
